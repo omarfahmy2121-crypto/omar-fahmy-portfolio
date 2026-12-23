@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omar Fahmy portfolio</title>
+<meta name="description" content="Portfolio of Omar Fahmy, architectural designer in Ismailia, Egypt: 13 projects in architecture, interiors and visualization.">
+<meta property="og:title" content="Omar Fahmy, architecture and interiors">
+<meta property="og:description" content="Thirteen projects. Every one opens as a drawing and rises into its model.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234f0b12'/%3E%3Cpath d='M9 9h14v14H9z' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#100c0c;--soft:#5d5655;--rule:#dcd8d4;--ox:#4f0b12;--rose:#e3b9b3;--pad:clamp(16px,3.2vw,52px);--gap:clamp(8px,1.1vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0;padding:0}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+h2{word-spacing:.07em}
+h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+img{display:block;width:100%;height:auto;background:#efece8}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* opening */
+#top{position:relative;--sky:#f3f1ed;--on:#100c0c;background:var(--sky);color:var(--on)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sky)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage .fall{position:absolute;inset:0;height:100%;object-fit:cover;display:none}
+.nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;gap:20px;padding:20px var(--pad);font-weight:500}
+.nav a{text-decoration:none;padding-block:10px}.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav span{display:flex;gap:24px}
+h1{position:absolute;z-index:0;left:calc(var(--pad) - .05em);top:clamp(68px,10vh,104px);font-size:clamp(64px,15.4vw,290px);line-height:.8;white-space:nowrap;will-change:transform}
+.beats{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.beat{height:120vh;display:flex;align-items:flex-end;padding:0 var(--pad) 86px}
+.beat:first-child{height:100vh;height:100svh}
+.beat div{max-width:calc(330px + var(--pad));pointer-events:auto;background:var(--sky);margin-left:calc(var(--pad)*-1);padding:20px 24px 20px var(--pad)}
+.beat h2{font-size:clamp(30px,3.1vw,48px);margin-bottom:12px}
+.beat p{font-size:17px;line-height:1.45}
+.beat:first-child p+p{margin-top:14px}
+.sunbar{position:absolute;z-index:3;inset:auto 0 0;background:var(--sky);padding:0 var(--pad) 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px 28px;align-items:center;border-top:1px solid color-mix(in srgb,var(--on) 28%,transparent);padding-top:12px}
+.sunbar output{font-variant-numeric:tabular-nums;font-size:15px;line-height:1.3;width:262px}
+.sunbar output b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.set{display:flex;gap:2px}
+.set button{background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:0 10px;cursor:pointer;opacity:.68}
+.set button:hover{opacity:1}.set button[aria-pressed=true]{opacity:1;border-color:currentColor;font-weight:600}
+.sunbar input{appearance:none;width:100%;height:44px;background:none;cursor:ew-resize;margin:0}
+.sunbar input::-webkit-slider-runnable-track{height:2px;background:currentColor;opacity:1}
+.sunbar input::-moz-range-track{height:2px;background:currentColor}
+.sunbar input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;background:currentColor;border:0}
+.sunbar input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:currentColor;border:0}
+
+/* index */
+#work{background:var(--ox);color:#fff;padding:clamp(56px,8vw,120px) var(--pad) clamp(64px,9vw,140px)}
+.list{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,6vw,110px);align-items:start}
+#work ul{list-style:none;border-top:1px solid #ffffff40}
+#work li a{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:18px;align-items:baseline;padding:10px 0 12px;border-bottom:1px solid #ffffff40;text-decoration:none}
+#work li b{font-size:clamp(25px,3.5vw,52px);line-height:1.05;letter-spacing:-.04em;font-weight:600;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#work li span{color:var(--rose);font-size:15px}
+#work li img{display:none}
+#work li a:hover b,#work li a:focus-visible b{transform:translateX(14px)}
+.peek{position:sticky;top:32px;aspect-ratio:4/5;overflow:hidden}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.peek img.on{opacity:1}
+
+/* projects */
+article{padding:0 var(--pad) clamp(64px,9vw,150px)}
+#liquefy{padding-top:clamp(64px,9vw,150px)}
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px var(--gap);align-items:end;margin-bottom:clamp(22px,3vw,44px)}
+.head h2{grid-column:1/8;font-size:clamp(44px,7.1vw,124px);margin-left:-.05em;padding-right:3vw}
+.head p{grid-column:8/13;font-size:clamp(17px,1.35vw,21px);line-height:1.42;max-width:34em;letter-spacing:-.005em}
+.head p small{display:block;margin-top:10px;font-size:15px;color:var(--soft);letter-spacing:0}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(26px,3vw,48px) var(--gap);align-items:start}
+.g>*{grid-column:span 12}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}
+.g+.g{margin-top:clamp(26px,3vw,48px)}
+.bleed{margin-inline:calc(var(--pad)*-1)}
+figcaption{padding-top:10px;font-size:15px;line-height:1.45;color:var(--soft);max-width:44em}
+figcaption b{color:var(--ink);font-weight:600;margin-right:.35em}
+.bleed figcaption{padding-inline:var(--pad)}
+.paper img{background:none}
+.crop{align-self:stretch;position:relative}.crop img{position:absolute;inset:0;height:100%;object-fit:cover}.r54 img{aspect-ratio:5/4;object-fit:cover}.air{padding-left:clamp(0px,2.6vw,44px)}.wipe.s9{grid-column:4/-1}.wipe.s9 figcaption{position:absolute;left:0;bottom:0;width:calc((100% - 11*var(--gap))/4);padding-right:12px}.side{position:relative}
+.r45 img{aspect-ratio:4/5;object-fit:cover}.r32 img{aspect-ratio:3/2;object-fit:cover}.r1 img{aspect-ratio:1;object-fit:cover}.r219 img{aspect-ratio:21/9;object-fit:cover}
+.mid{align-self:center}.end{align-self:end}
+
+/* a project opens on its plan; scrolling cuts the model up through it */
+.rise{--sky:#f1eeea;--on:#100c0c;display:grid;margin:0 calc(var(--pad)*-1) var(--gap);background:var(--sky)}
+.track{grid-area:1/1;height:260vh}
+.rise .stage{height:100vh;height:100svh}
+.stage canvas.live{z-index:1}
+.rise .head{grid-area:1/1;position:sticky;top:0;align-self:start;z-index:2;pointer-events:none;margin:0;padding:clamp(20px,2.4vw,38px) var(--pad) 0;align-items:start}
+.rise .head h2{font-size:clamp(44px,5.7vw,100px)}
+.rise .head p{font-size:clamp(16px,1.2vw,19px);padding-top:.35em}
+.calm .track,.plain .track{height:100vh;height:100svh}
+.plain{display:block}.plain .track{display:none}.plain .head{position:static;padding-bottom:28px}
+
+/* drag the line: drawing on the right, building on the left */
+.wipe>div{position:relative;overflow:hidden;--p:50%}
+.wipe img+img{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.wipe i{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--ox);pointer-events:none}
+.wipe i::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--ox) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M20 19l-7 7 7 7M32 19l7 7-7 7'/%3E%3C/svg%3E")}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.wipe input:focus-visible+i{width:4px;margin-left:-2px}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:165fr 288fr 409fr;gap:clamp(14px,3vw,56px);align-items:end}
+.rooms h3{font-size:clamp(34px,4.4vw,72px);letter-spacing:-.05em;line-height:1;margin:14px 0 4px;font-weight:700}.rooms h3+p{color:var(--ink)}
+.rooms p{color:var(--soft);font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:clamp(1px,.28vw,5px)}
+.keys i{aspect-ratio:3/4;background:#d9cfc7}.keys i.j{background:#b4655f}.keys i.k{background:var(--ox)}
+.key{display:inline-block;width:.72em;height:.95em;margin-right:.35em;background:#d9cfc7}.key.j{background:#b4655f}.key.k{background:var(--ox)}
+
+/* one room, three schemes */
+.swap>div:first-child{position:relative}.swap img+img{position:absolute;inset:0;height:100%}
+.swap img{transition:opacity .5s}.swap img:not(.on){opacity:0}
+.swap .set{margin-top:10px}.swap .set button{padding:0;margin-right:22px;font-size:17px}
+
+.credit{font-weight:600}
+#cv{background:#f1eeea;padding:clamp(64px,8vw,130px) var(--pad) clamp(48px,6vw,90px)}
+#cv .top{align-items:start}#cv img{background:none}
+#cv h2{font-size:clamp(44px,7.1vw,124px);margin:-.06em 0 .42em -.05em}
+#cv .lead{font-size:clamp(19px,1.7vw,27px);line-height:1.35;letter-spacing:-.015em;max-width:27em}
+.contact{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px;margin-top:34px;font-size:17px}
+#cv dt{color:var(--soft)}#cv a{text-decoration-color:#a89f99;text-underline-offset:4px;text-decoration-thickness:1px}#cv a:hover{text-decoration-color:currentColor}.contact a{overflow-wrap:anywhere}
+.rows{margin-top:clamp(48px,6vw,96px)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px var(--gap);border-top:1px solid var(--ink);padding:16px 0 clamp(40px,4.4vw,72px)}
+.row h3{grid-column:1/5;font-size:clamp(22px,1.9vw,30px);letter-spacing:-.03em;line-height:1.15;position:sticky;top:20px;align-self:start}
+.row>div{grid-column:5/13}
+.e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:0 0 20px}.e+.e{border-top:1px solid #d3ccc6;padding-top:14px}.e:last-child{padding-bottom:0}
+h4{margin:0;font-size:clamp(18px,1.45vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.25}h4 span{font-weight:400;color:var(--soft);margin-left:.35em}
+.e time{color:var(--soft);font-variant-numeric:tabular-nums;padding-top:2px}.e p{grid-column:1/-1;max-width:42em}
+.plain-list{list-style:none}.plain-list li{display:flex;justify-content:space-between;gap:24px;padding:9px 0;border-top:1px solid #d3ccc6;font-size:clamp(17px,1.3vw,20px)}.plain-list li:first-child{border:0;padding-top:0}.plain-list b,.plain-list a{font-weight:600;letter-spacing:-.01em}.plain-list span{color:var(--soft);font-size:16px;text-align:right}
+#cv table{border-collapse:collapse;width:100%}#cv td{padding:7px 0;border-top:1px solid #d3ccc6;vertical-align:baseline}#cv td:nth-child(1){width:64px;color:var(--soft);font-variant-numeric:tabular-nums}#cv td:nth-child(2){width:110px;white-space:nowrap}#cv td b{font-weight:600}
+#cv .two td:nth-child(1){width:110px;color:var(--ink)}#cv .two td:nth-child(2){width:auto;white-space:normal}
+.note{color:var(--soft);padding-bottom:8px}table+.note{padding-top:30px}
+.skills{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 24px}
+.fine{color:var(--soft);font-size:15px;border-top:1px solid var(--ink);padding-top:14px}
+footer{background:var(--ox);color:#fff;padding:26px var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
+
+@media(max-width:800px){
+  h1{font-size:17.2vw;top:78px}.nav>a{display:none}.nav{justify-content:flex-end}
+  .beat{padding-bottom:158px}.beat h2{font-size:32px}
+  .beat div{padding-block:14px;margin-right:calc(var(--pad)*-1);max-width:none;width:100vw}
+  .sunbar{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-bottom:8px}
+  .sunbar output{width:auto}.sunbar label{grid-column:1/-1;grid-row:2}.sunbar .set{grid-row:3}.sunbar .set button{padding:0 8px}.sunbar .set:last-child{grid-row:1;grid-column:2}
+  .list{display:block}.peek{display:none}
+  #work li a{grid-template-columns:64px minmax(0,1fr);align-items:center;gap:2px 14px;padding:10px 0}#work li img{display:block;width:64px;height:64px;object-fit:cover;grid-row:1/3}#work li b{align-self:end}#work li span{align-self:start}
+  .head h2,.head p{grid-column:1/-1}
+  .rise .head{position:static;grid-row:1;padding-top:30px}.track{grid-row:2;height:230vh}.rise .sunbar .set:not(:last-child){grid-row:3;grid-column:1/-1}
+  .g>*,.wipe.s9{grid-column:1/-1}.g>.h{grid-column:span 6}.air{padding-left:0}#cv figure{max-width:340px}.row h3{position:static;grid-column:1/-1}.row>div{grid-column:1/-1}.skills{display:block}.skills dd{margin-bottom:14px}h4 span{display:block;margin:0}#cv td:nth-child(1){width:52px}#cv td:nth-child(2){width:92px}.contact{gap:6px 18px;font-size:16px}.crop img{position:static;height:auto}.wipe.s9 figcaption{position:static;width:auto}.wipe.s9{margin-inline:calc(var(--pad)*-1)}.wipe.s9 figcaption{padding-inline:var(--pad)}
+  .rooms{gap:12px}.rooms h3{font-size:34px}.rooms p{font-size:14px}
+  .wide{overflow-x:auto}.wide img{width:1100px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="stage" id="stage">
+    <nav class="nav" aria-label="Main"><a href="#top">Architecture, interiors, visualization</a><span><a href="#work">Work</a><a href="#cv">CV</a></span></nav>
+    <h1 id="name">Omar Fahmy</h1>
+    <img class="fall" src="img/aerial.webp" alt="Aerial view of the Liquefy hotel">
+    <canvas id="model" role="img" aria-label="3D model of the Liquefy hotel standing on its printed master plan, lit by the sun at the chosen time"></canvas>
+    <div class="sunbar">
+      <output id="clock" for="time"><b>08:30</b><span>Sun over Ismailia</span></output>
+      <label><input id="time" type="range" min="4.5" max="21" step="0.02" value="8.5" aria-label="Time of day in Ismailia"></label>
+      <div class="set" id="days" role="group" aria-label="Day of the year"><button data-d="jun" aria-pressed="false">21 June</button><button data-d="mar" aria-pressed="true">20 March</button><button data-d="dec" aria-pressed="false">21 Dec</button></div>
+      <div class="set" role="group" aria-label="Drawing or model"><button id="flip" aria-pressed="false">Lay it flat</button></div>
+    </div>
+  </div>
+  <div class="beats" id="beats">
+    <section class="beat"><div><p>Architectural designer and urban planner in Ismailia, Egypt.</p><p>This is Liquefy, my graduation project, standing on its own master plan. Move the sun, or turn the model.</p></div></section>
+    <section class="beat"><div><h2>Courtyard</h2><p>The courtyard brings daylight into the centre of the building. The balconies above trace the curve of the guest wings.</p></div></section>
+    <section class="beat"><div><h2>Arrival</h2><p>The timber canopy projects beyond the glass doors to shelter guests at the drop&#8209;off.</p></div></section>
+    <section class="beat"><div><h2>The waterfront</h2><p>The building follows the curve of the shore. Planted balconies step back at each end, bringing the upper terraces into view from the beach.</p></div></section>
+    <section class="beat"><div><h2>Pool terrace at dusk</h2><p>The warm lobby lights reflect in the pool and reveal the depth of the entrance canopy.</p></div></section>
+  </div>
+</header>
+
+<section id="work">
+  <div class="list">
+    <ul>
+      <li><a href="#liquefy"><img src="img/facade.webp" alt="" width="64" height="64" loading="lazy"><b>Liquefy</b><span>Ismailia</span></a></li>
+      <li><a href="#museum"><img src="img/museum-b.webp" alt="" width="64" height="64" loading="lazy"><b>Heritage Revival Museum</b><span>Luxor</span></a></li>
+      <li><a href="#science"><img src="img/science.webp" alt="" width="64" height="64" loading="lazy"><b>Science and Art Research Center</b><span>Ismailia</span></a></li>
+      <li><a href="#fayoum"><img src="img/fayoum-canopy.webp" alt="" width="64" height="64" loading="lazy"><b>Fayoum Ecolodge</b><span>Fayoum</span></a></li>
+      <li><a href="#mixed"><img src="img/mixed-a.webp" alt="" width="64" height="64" loading="lazy"><b>Mixed-use Building</b><span>Apartments, shops</span></a></li>
+      <li><a href="#apartment"><img src="img/apartment-b.webp" alt="" width="64" height="64" loading="lazy"><b>Al-Gam’eyat Apartment</b><span>Interior</span></a></li>
+      <li><a href="#office"><img src="img/office.webp" alt="" width="64" height="64" loading="lazy"><b>Office Interiors</b><span>Interior</span></a></li>
+      <li><a href="#pastry"><img src="img/pastry.webp" alt="" width="64" height="64" loading="lazy"><b>Pastry and Coffee Shop</b><span>Interior</span></a></li>
+      <li><a href="#coffee"><img src="img/coffee.webp" alt="" width="64" height="64" loading="lazy"><b>Coffee Niche</b><span>Joinery</span></a></li>
+      <li><a href="#living"><img src="img/living-boho.webp" alt="" width="64" height="64" loading="lazy"><b>Living Room Studies</b><span>Interior</span></a></li>
+      <li><a href="#wardrobe"><img src="img/wardrobe-b.webp" alt="" width="64" height="64" loading="lazy"><b>Dressing Wardrobe</b><span>Joinery</span></a></li>
+      <li><a href="#shops"><img src="img/shops.webp" alt="" width="64" height="64" loading="lazy"><b>Shopfronts</b><span>Visualization</span></a></li>
+      <li><a href="#hospital"><img src="img/hospital-family.webp" alt="" width="64" height="64" loading="lazy"><b>Children’s Hospital</b><span>Visualization</span></a></li>
+    </ul>
+    <div class="peek" id="peek" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main>
+<article id="liquefy">
+  <div class="head"><h2>Liquefy</h2><p>Three wings step down towards the beach. The lobby sits at their meeting point, where a framed view of the waterfront draws guests through the building.<small>Graduation project, Suez Canal University. Waterfront hotel, Ismailia. 400 guest rooms and suites.</small></p></div>
+  <div class="g">
+    <figure class="bleed r219"><img src="img/waterfront.webp" alt="The hotel seen across the water, with planted balconies and a glazed central hall" width="1911" height="979" loading="lazy"></figure>
+    <div class="side g"><figure class="wipe s9"><div><img src="img/pool-a.webp" alt="Pool terrace in daylight" width="1516" height="1004" loading="lazy"><img src="img/pool-b.webp" alt="The same pool terrace at dusk with lit rooms" width="1516" height="1004" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Move between daylight and dusk"><i></i></div><figcaption><b>Pool terrace, day to dusk.</b>An AI-assisted lighting study based on the daylight view. The warm lobby lights reflect in the pool and reveal the depth of the entrance canopy.</figcaption></figure></div>
+    <figure class="s5 r45"><img src="img/facade.webp" alt="Stepped balconies with trailing plants against a blue sky" width="1662" height="1112" loading="lazy"><figcaption><b>The balcony edge.</b>Planters sit just behind the glass balustrades. Their trailing foliage breaks up the horizontal bands.</figcaption></figure>
+    <div class="s7 end air">
+      <div class="rooms">
+        <div><img src="img/room-deluxe.webp" alt="Plan of a deluxe room, one structural bay wide" width="165" height="322" loading="lazy"><h3>340</h3><p>Deluxe rooms</p><p>34 m²</p></div>
+        <div><img src="img/room-junior.webp" alt="Plan of a junior suite, two bays wide" width="288" height="297" loading="lazy"><h3>48</h3><p>Junior suites</p><p>68 m²</p></div>
+        <div><img src="img/room-grand.webp" alt="Plan of a grand suite, three bays wide" width="409" height="306" loading="lazy"><h3>12</h3><p>Grand suites</p><p>102 m²</p></div>
+      </div>
+      <p style="margin:30px 0 12px">One bay is a room, two bays a junior suite, three a grand suite. Every key in the hotel:</p>
+      <div class="keys" id="keys" role="img" aria-label="400 rooms drawn as small windows: 340 deluxe, 48 junior suites, 12 grand suites"></div>
+      <figcaption><span class="key"></span>Deluxe &nbsp; <span class="key j"></span>Junior suite &nbsp; <span class="key k"></span>Grand suite</figcaption>
+    </div>
+    <figure class="paper wide"><img src="img/section.webp" alt="Long section through the hotel, showing seven floors stepping down at the end of the wing" width="1784" height="245" loading="lazy"><figcaption><b>Section.</b>Seven floors at four metres each, with one bay removed per floor at the end of the wing.</figcaption></figure>
+    <figure class="s6 r32"><img src="img/arrival.webp" alt="Cars arriving under a timber entrance canopy" width="997" height="665" loading="lazy"></figure>
+    <figure class="s6 r32"><img src="img/courtyard.webp" alt="Guests walking through the palm-lined courtyard" width="997" height="659" loading="lazy"></figure>
+  </div>
+  <figcaption style="margin-top:22px">The model at the top of this page is a massing study read from the master plan, section and elevations. Sun positions are calculated for Ismailia (30.6° N), with north as drawn on the plan.</figcaption>
+</article>
+
+<article id="museum">
+  <div class="rise" data-models="museum"><div class="head"><h2>Heritage Revival Museum</h2><p>The entrance lies between two wind towers. A timber screen shades the passage from the open square into a succession of planted courts.<small>Museum, Luxor.</small></p></div></div>
+  <div class="g">
+    <figure class="wipe bleed"><div><img src="img/museum-a.webp" alt="Pencil sketch of the museum front with two wind towers" width="1652" height="921" loading="lazy"><img src="img/museum-b.webp" alt="The finished museum front in warm evening light" width="1652" height="921" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Move between sketch and building"><i></i></div><figcaption><b>Wind towers.</b>Seen from the approach, the two towers rise above the galleries and mark the entrance to the museum.</figcaption></figure>
+    <figure class="paper wide"><img src="img/museum-long.webp" alt="Long section of the museum built into a hill" width="1790" height="135" loading="lazy"></figure>
+    <figure class="s7 paper"><img src="img/museum-plan.webp" alt="Blue line master plan of the museum and its courts" width="2070" height="1265" loading="lazy"><figcaption><b>The gallery route.</b>The threshold narrows between the towers, then opens onto the courtyard. Smaller outdoor spaces sit between the galleries.</figcaption></figure>
+    <div class="s5 g" style="grid-template-columns:1fr">
+      <figure><img src="img/museum-garden.webp" alt="The museum seen from its garden" width="796" height="448" loading="lazy"></figure>
+      <figure><img src="img/museum-court.webp" alt="A shaded forecourt with palms" width="797" height="448" loading="lazy"><figcaption><b>The passage.</b>From the public square, a shaded route connects the gallery doors to the garden.</figcaption></figure>
+    </div>
+    <figure class="paper wide"><img src="img/museum-section.webp" alt="Section through the museum courts and galleries" width="1755" height="180" loading="lazy"></figure>
+  </div>
+</article>
+
+<article id="science">
+  <div class="rise" data-models="science"><div class="head"><h2>Science and Art Research Center</h2><p>Angular galleries frame a route from the street to the waterfront. Beyond the exhibition rooms, a canopy extends over a stepped space for public gatherings.<small>Research and exhibition centre, Ismailia.</small></p></div></div>
+  <div class="g">
+    <figure class="bleed r219"><img src="img/science.webp" alt="The angular galleries lit at night across the water" width="1616" height="973" loading="lazy"></figure>
+    <figure class="s4 paper mid"><img src="img/science-plan.webp" alt="Master plan with triangular planting beds" width="1176" height="1383" loading="lazy"><figcaption><b>Waterfront gardens.</b>The paths between triangular planting beds lead from the garden to the terrace. The gallery roofs follow the same angles.</figcaption></figure>
+    <figure class="s8"><img src="img/science-b.webp" alt="Visitors walking towards the folded white galleries" width="1281" height="854" loading="lazy"><figcaption><b>Roof geometry.</b>A change in roof height marks the point where the passage opens onto the waterfront. The folds cast deep shadows across the walls below.</figcaption></figure>
+    <figure class="s4 r32 h"><img src="img/science-c.webp" alt="The gardens and galleries from above" width="626" height="417" loading="lazy"></figure>
+    <figure class="s4 r32 h"><img src="img/science-d.webp" alt="Terrace seating under the canopy" width="626" height="417" loading="lazy"></figure>
+    <figure class="s4 r32"><img src="img/science-a.webp" alt="Columns framing the approach to the galleries" width="1831" height="1221" loading="lazy"></figure>
+  </div>
+</article>
+
+<article id="fayoum">
+  <div class="rise" data-models="fayoum"><div class="head"><h2>Fayoum Ecolodge</h2><p>Rooms gather in open rings around small gardens. A gap in each ring connects the shaded internal court to the larger landscape and the lake.<small>Ecolodge, Fayoum.</small></p></div></div>
+  <div class="g">
+    <figure class="bleed r219"><img src="img/fayoum.webp" alt="The low lodge on the far shore of the lake" width="1440" height="959" loading="lazy"><figcaption><b>The path to the lake.</b>Low roofs follow the path down to the shore.</figcaption></figure>
+    <figure class="s5 paper"><img src="img/fayoum-plan.webp" alt="Master plan of ringed courts beside the lake" width="1170" height="1383" loading="lazy"><figcaption><b>Lakeside courts.</b>Each ring of rooms opens onto a path through the gardens. The path continues past the pools to the edge of the lake.</figcaption></figure>
+    <figure class="s7 mid"><img src="img/fayoum-canopy.webp" alt="A white tensile canopy over curved earth walls" width="1536" height="1024" loading="lazy"><figcaption><b>The arrival canopy.</b>A white canopy meets the low curved walls at a series of points, leaving an open passage underneath.</figcaption></figure>
+    <figure class="s6 r32 h"><img src="img/fayoum-palms.webp" alt="Palms and lawn beside the garden rooms" width="1113" height="741" loading="lazy"></figure>
+    <figure class="s6 r32 h"><img src="img/fayoum-pool.webp" alt="The pool and arrival hall" width="590" height="332" loading="lazy"></figure>
+  </div>
+</article>
+
+<article id="mixed">
+  <div class="rise" data-models="mixed"><div class="head"><h2>Mixed-use Building</h2><p>The stair and lift sit at the inner corner of an L-shaped plan. Upper floors divide into smaller apartments.<small>Shops at street level, apartments above.</small></p></div></div>
+  <div class="g">
+    <figure class="s7 paper end"><img src="img/mixed-a.webp" alt="Brick street elevation with arched openings" width="631" height="296" loading="lazy"></figure>
+    <figure class="s5 paper end"><img src="img/mixed-b.webp" alt="Brick side elevation" width="446" height="296" loading="lazy"></figure>
+    <figure class="s6 paper end"><img src="img/mixed-ground.webp" alt="Ground floor plan" width="580" height="487" loading="lazy"><figcaption><b>Ground floor</b></figcaption></figure>
+    <figure class="s6 paper end"><img src="img/mixed-upper.webp" alt="Upper floor plan" width="687" height="487" loading="lazy"><figcaption><b>Upper floors.</b>The window rhythm continues above the wider openings of the shopfronts.</figcaption></figure>
+  </div>
+</article>
+
+<article id="apartment">
+  <div class="rise" data-models="apartment"><div class="head"><h2>Al-Gam’eyat Apartment</h2><p>Two low armchairs mark the transition from the living area to the dining table. A screen catches the sunlight without closing the room off.<small>Living room, dining area and bedroom.</small></p></div></div>
+  <div class="g">
+    <figure class="wipe bleed"><div><img src="img/apartment-a.webp" alt="Coloured pencil sketch of the living room" width="1582" height="962" loading="lazy"><img src="img/apartment-b.webp" alt="The finished living room in dappled sunlight" width="1582" height="962" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Move between sketch and finished room"><i></i></div></figure>
+    <figure class="s4 paper mid"><img src="img/apt-plan.webp" alt="Furniture plan of the apartment" width="692" height="489" loading="lazy"><figcaption><b>Furniture plan</b></figcaption></figure>
+    <figure class="s4"><img src="img/apt-dining.webp" alt="Dining area with woven pendant" width="877" height="538" loading="lazy"></figure>
+    <figure class="s4"><img src="img/apt-bed.webp" alt="Bedroom with open wardrobe" width="877" height="540" loading="lazy"></figure>
+    <figure class="s7"><img src="img/dark-dining.webp" alt="Dark dining room with a stone table and bronze pendant" width="1165" height="815" loading="lazy"><figcaption><b>Walnut and bronze.</b>A low pendant directs the light towards the stone tabletop. The walnut panelling continues around the dining area.</figcaption></figure>
+    <figure class="s5"><img src="img/dark-bed.webp" alt="Dark green bedroom with a lit shelf" width="917" height="815" loading="lazy"><figcaption><b>Bedroom lighting.</b>A concealed light below the shelf casts narrow shadows between the timber slats.</figcaption></figure>
+  </div>
+</article>
+
+<article id="office">
+  <div class="rise" data-models="office"><div class="head"><h2>Office Interiors</h2><p>The taller stone counter hides the work surface. The lower timber ledge gives visitors a place to set down papers as they approach the reception desk.<small>Reception, private office, open workstations and meeting room.</small></p></div></div>
+  <div class="g">
+    <figure class="s7 r32"><img src="img/office.webp" alt="Marble and timber reception desk" width="1445" height="1089" loading="lazy"></figure>
+    <figure class="s5 r54"><img src="img/office-meeting.webp" alt="Meeting room under a ring of light" width="1353" height="831" loading="lazy"><figcaption><b>At the table.</b>A ring of light follows the length of the table. Visitors can see the meeting room through the glass partition.</figcaption></figure>
+    <figure class="s3 r32 h"><img src="img/office-desks.webp" alt="Desks with low partitions" width="653" height="431" loading="lazy"></figure>
+    <figure class="s3 r32 h"><img src="img/office-open.webp" alt="Open office" width="1022" height="568" loading="lazy"></figure>
+    <figure class="s3 r32 h"><img src="img/office-private.webp" alt="Private office" width="590" height="363" loading="lazy"></figure>
+    <figure class="s3 r32 h"><img src="img/office-lounge.webp" alt="Office lounge" width="590" height="409" loading="lazy"></figure>
+  </div>
+</article>
+
+<article id="pastry">
+  <div class="rise" data-models="pastry,ponta" data-names="Interior,Shopfront"><div class="head"><h2>Pastry and Coffee Shop</h2><p>The display case faces the entrance, with the preparation space set behind the counter. Two ribbons of light trace the length of the wall above the seats.<small>Café interior.</small></p></div></div>
+  <div class="g">
+    <figure class="s6 r1"><img src="img/pastry.webp" alt="Seating area with a relief wall and woven lamps" width="942" height="890" loading="lazy"></figure>
+    <div class="s6 g">
+      <figure class="s6 r1 h"><img src="img/pastry-counter.webp" alt="The counter and display case" width="443" height="419" loading="lazy"></figure>
+      <figure class="s6 r1 h"><img src="img/pastry-bread.webp" alt="Bread shelves behind the counter" width="443" height="419" loading="lazy"></figure>
+      <figure class="s6 r1 h"><img src="img/pastry-front.webp" alt="The shopfront" width="569" height="371" loading="lazy"></figure>
+      <figure class="s6 r1 h paper"><img src="img/pastry-plan.webp" alt="Plan of the shop" width="418" height="371" loading="lazy"></figure>
+    </div>
+  </div>
+</article>
+
+<article id="coffee">
+  <div class="rise" data-models="coffee"><div class="head"><h2>Coffee Niche</h2><p>A fluted door sits beside two plain drawers. The light beneath the shelf catches the vertical ribs in the back panel and falls across the work surface.<small>Joinery.</small></p></div></div>
+  <div class="g">
+    <figure class="s6 r45 h"><img src="img/coffee.webp" alt="The coffee niche set into a plastered wall" width="980" height="1103" loading="lazy"></figure>
+    <figure class="s6 r45 h"><img src="img/coffee-close.webp" alt="Close view of the counter and shelf" width="731" height="822" loading="lazy"></figure>
+  </div>
+</article>
+
+<article id="living">
+  <div class="rise" data-models="living-contemporary,living-boho,living-med" data-names="Contemporary,Boho,Mediterranean"><div class="head"><h2>Living Room Studies</h2><p>Three furniture and material schemes share the same 4 × 6 m room. The low table leaves a clear route to the window.<small>Change the scheme; the room stays.</small></p></div></div>
+  <div class="g">
+    <figure class="swap" id="living-swap"><div><img src="img/living-contemporary.webp" alt="Contemporary scheme with a light sofa and dark panels" width="1508" height="996" loading="lazy" class="on"><img src="img/living-boho.webp" alt="Boho scheme with a patterned rug and terracotta chair" width="1508" height="996" loading="lazy"><img src="img/living-med.webp" alt="Mediterranean scheme with blue arches" width="1508" height="996" loading="lazy"></div>
+      <div class="set" role="group" aria-label="Scheme"><button aria-pressed="true" data-t="A light sofa faces a wall of dark panels.">Contemporary</button><button aria-pressed="false" data-t="Cane doors and a patterned rug pick up the warm tones of the wall and the terracotta chair.">Boho</button><button aria-pressed="false" data-t="Blue arches frame the shelves. Their curves return in the low table and the stools.">Mediterranean</button></div><figcaption aria-live="polite">A light sofa faces a wall of dark panels.</figcaption></figure>
+    <figure class="s6 r54"><img src="img/linen.webp" alt="A second living room in linen tones" width="1058" height="815" loading="lazy"><figcaption><b>Linen.</b>Light from the balcony reveals the mouldings above the sofa.</figcaption></figure>
+    <figure class="s6 r54"><img src="img/timber.webp" alt="Timber television wall" width="956" height="815" loading="lazy"><figcaption><b>Timber.</b>A long cabinet carries the television wall across to the doorway.</figcaption></figure>
+  </div>
+</article>
+
+<article id="wardrobe">
+  <div class="rise" data-models="wardrobe"><div class="head"><h2>Dressing Wardrobe</h2><p>Four hanging bays sit between two stacks of shelves. Drawers fit beneath the outer rails, leaving space for two shorter rails in the middle.<small>Joinery.</small></p></div></div>
+  <figure class="wipe"><div><img src="img/wardrobe-a.webp" alt="The wardrobe empty" width="1187" height="785" loading="lazy"><img src="img/wardrobe-b.webp" alt="The wardrobe filled with clothes" width="1187" height="785" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Move between empty and filled wardrobe"><i></i></div></figure>
+</article>
+
+<article id="shops">
+  <div class="rise" data-models="strip"><div class="head"><h2>Shopfronts</h2><p>At sunset, shop lighting falls across the paved walk. A row of bollards separates the entrances from the lawn and follows the corner of the arcade.<small>Architectural visualization: signage, cladding and evening light.</small></p></div></div>
+  <div class="g">
+    <figure class="s7 crop"><img src="img/shops.webp" alt="A brick shopping arcade at sunset" width="1451" height="1084" loading="lazy"></figure>
+    <div class="s5 g" style="grid-template-columns:1fr">
+      <figure class="r32"><img src="img/tipico.webp" alt="Tipico shopfront" width="1149" height="815" loading="lazy"><figcaption><b>Tipico.</b>The sign sits above a single entrance bay.</figcaption></figure>
+      <figure class="r32"><img src="img/eirmeka.webp" alt="Eirmeka shopfront" width="1169" height="815" loading="lazy"><figcaption><b>Eirmeka.</b>The navy fascia runs the full length of the shopfront.</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<article id="hospital">
+  <div class="rise" data-models="hospital"><div class="head"><h2>Children’s Hospital</h2><p>The views follow a family from the street to the courtyard. A band of colour leads from the upper façade down to the entrance canopy.<small class="credit">Design by Jana Mohamed. Visualization by Omar Fahmy.</small></p></div></div>
+  <div class="g">
+    <figure class="bleed r219"><img src="img/hospital.webp" alt="The hospital at night with coloured fins and a waved canopy" width="1672" height="941" loading="lazy"></figure>
+    <figure class="s7 paper mid"><img src="img/hospital-sketch.webp" alt="Coloured sketch of the hospital with canopy details" width="832" height="555" loading="lazy"></figure>
+    <figure class="s5 r45"><img src="img/hospital-family.webp" alt="A family looking at the hospital entrance" width="872" height="1090" loading="lazy"><figcaption><b>A family arrives.</b>The child’s red shirt repeats a colour from the curved canopy and draws the eye to the front door.</figcaption></figure>
+    <figure class="s4 crop"><img src="img/hospital-canopy.webp" alt="Canopy ribs from below" width="763" height="1359" loading="lazy"></figure>
+    <div class="s8 g" style="grid-template-columns:1fr">
+      <figure><img src="img/hospital-lobby.webp" alt="The lobby with a curved green floor" width="1170" height="657" loading="lazy"><figcaption><b>The lobby.</b>A strip of pale green flooring curves past the columns towards the garden.</figcaption></figure>
+      <figure><img src="img/hospital-court.webp" alt="The planted courtyard" width="1403" height="788" loading="lazy"><figcaption><b>A garden at the centre.</b>The paths bend around the planted beds and pass beneath the shaded arcade.</figcaption></figure>
+    </div>
+    <figure class="s6 r32 h"><img src="img/hospital-air.webp" alt="The hospital from above" width="687" height="387" loading="lazy"></figure>
+    <figure class="s6 r32 h"><img src="img/hospital-garden.webp" alt="The play garden from above" width="682" height="455" loading="lazy"></figure>
+  </div>
+</article>
+</main>
+
+<section id="cv">
+  <div class="g top">
+    <div class="s8">
+      <h2>Omar Mohamed Fahmy</h2>
+      <p class="lead">Architectural designer and freelance interior designer. I design buildings, rooms and fitted furniture, and I make things as well as draw them: maquettes, laser-cut parts and 3D prints. My work so far covers university projects, private clients and four construction training placements.</p>
+      <dl class="contact"><dt>Email</dt><dd><a href="mailto:omar.fahmy2121@gmail.com">omar.fahmy2121@gmail.com</a></dd><dt>Phone</dt><dd><a href="tel:+201210579291">+20 121 057 9291</a></dd><dt>Based in</dt><dd>Ismailia, Egypt</dd><dt>Languages</dt><dd>Arabic (native), English (B2), German (basic)</dd></dl>
+    </div>
+    <figure class="s4"><img src="img/portrait.webp" alt="Portrait of Omar Fahmy" width="494" height="628" loading="lazy"></figure>
+  </div>
+  <div class="rows">
+    <section class="row"><h3>Education</h3><div>
+      <div class="e"><h4>BSc in Architecture <span>Suez Canal University, Ismailia</span></h4><time>From 2021</time><p>Graduation project: Liquefy, a waterfront hotel in Ismailia with 400 guest rooms and suites.</p></div></div></section>
+    <section class="row"><h3>Practice</h3><div>
+      <div class="e"><h4>Interior designer</h4><time>Freelance</time><p>A pastry and coffee shop, five apartments, a small shopping strip, more than ten kitchens and more than ten dressing rooms.</p></div>
+      <div class="e"><h4>Model maker</h4><time>Freelance</time><p>More than ten detailed maquettes for graduation projects.</p></div>
+      <div class="e"><h4>Bumble Beam <span>Laser cutting</span></h4><time>Founder</time><p>Architectural models and craft pieces, cut from AutoCAD and SketchUp drawings. Three years of laser cutting.</p></div>
+      <div class="e"><h4>KRSP <span>Dessert and coffee brand</span></h4><time>Owner</time><p>An outdoor café built in a container, with its own identity, menu and campaigns.</p></div></div></section>
+    <section class="row"><h3>Training on site</h3><div>
+      <div class="e"><h4>Ebid Construction Company</h4><p>Site supervision and execution on a hospital project.</p></div>
+      <div class="e"><h4>The Arab Contractors</h4><p>Site and structural works on the new Al-Alsun Faculty building at Suez Canal University.</p></div>
+      <div class="e"><h4>Sama Architecture</h4><p>Marble and granite works at Shaq El-Teeban, with visits to a mall, a mixed-use tower and luxury villas under construction.</p></div>
+      <div class="e"><h4>Watanya</h4><p>Construction and engineering training on a building for electronic exams.</p></div></div></section>
+    <section class="row"><h3>Academic projects</h3><div>
+      <ul class="plain-list"><li><a href="#top">Liquefy, waterfront hotel</a><span>Ismailia, graduation project</span></li><li><a href="#museum">Heritage Revival Center</a><span>Luxor, with a case study on site</span></li><li><a href="#fayoum">Touristic Ecolodge</a><span>Fayoum, with a case study on site</span></li><li><a href="#science">Science and Art Research Center</a><span>Ismailia</span></li><li><a href="#mixed">Mixed-use Building</a><span>Apartments and shops</span></li><li><b>Smart International School</b></li><li><b>Learning Hub</b></li><li><b>Chalet</b><span>Siwa</span></li></ul></div></section>
+    <section class="row"><h3>Leadership</h3><div>
+      <div class="e"><h4>President <span>Enactus Suez Canal University</span></h4><time>2026</time><p>Led a team of 206 to the university’s first national semi-final since it joined Enactus in 2012.</p></div>
+      <div class="e"><h4>Vice President <span>Enactus Suez Canal University</span></h4><time>2025</time><p>Ran team operations, coordinated the committees and contributed to strategic planning.</p></div>
+      <div class="e"><h4>Vice Director, Presentation Committee <span>Enactus Suez Canal University</span></h4><time>2024</time><p>Promoted from member within a year. Prepared and delivered the project presentations for competitions.</p></div></div></section>
+    <section class="row"><h3>Awards</h3><div>
+      <p class="note">Enactus National Competition</p><table><tbody><tr><td>2025</td><td><b>2nd place</b></td><td>Orange competition for innovation</td></tr><tr><td>2025</td><td><b>2nd place</b></td><td>KFH competition for triple bottom line</td></tr><tr><td>2025</td><td><b>2nd place</b></td><td>Ebank competition for entrepreneurship</td></tr><tr><td>2024</td><td><b>1st place</b></td><td>Orascom competition for innovation</td></tr><tr><td>2024</td><td><b>1st place</b></td><td>ExxonMobil competition for women’s empowerment and leadership</td></tr><tr><td>2024</td><td><b>2nd place</b></td><td>Ebank competition for entrepreneurship</td></tr></tbody></table>
+      <p class="note">Other awards</p><table class="two"><tbody><tr><td><b>2nd place</b></td><td>Green Hackathon, sustainable design</td></tr><tr><td><b>2nd of 74</b></td><td>Best leader among Enactus presidents</td></tr><tr><td><b>Award</b></td><td>Service Leadership Award</td></tr><tr><td><b>Award</b></td><td>Inspirational Team Award</td></tr></tbody></table></div></section>
+    <section class="row"><h3>Skills</h3><div><dl class="skills"><dt>Drawing and BIM</dt><dd>Revit, AutoCAD, SketchUp, LayOut, Blender, basic Rhino with Grasshopper, basic Fusion 360</dd><dt>Visualization</dt><dd>D5 Render, Enscape, basic V-Ray, AI-assisted rendering</dd><dt>Presentation</dt><dd>Photoshop, Affinity, Canva, CapCut</dd><dt>Fabrication</dt><dd>Laser cutting with LightBurn and Solid 2D Nest. 3D printing with Cura, PrusaSlicer, Slicer for Fusion and Meshmixer, including mesh repair</dd><dt>Management</dt><dd>Team leadership, event coordination, project scheduling, public presentations, business planning</dd><dt>Automation</dt><dd>Prompt writing, basic n8n workflows</dd></dl></div></section>
+  </div>
+  <p class="fine">Selected visuals and sketches on this site use AI-assisted rendering.</p>
+</section>
+<footer><span>Omar Fahmy, architectural designer and urban planner</span><a href="mailto:omar.fahmy2121@gmail.com">omar.fahmy2121@gmail.com</a><a href="#top">Back to the plan</a></footer>
+
+<script src="three.min.js"></script>
+<script src="geometry.js"></script>
+<script src="plan.js"></script>
+<script src="liquefy.js"></script>
+<script src="stages.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
